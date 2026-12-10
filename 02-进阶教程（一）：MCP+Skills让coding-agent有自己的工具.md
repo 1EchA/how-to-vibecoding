@@ -87,6 +87,29 @@ mcp底层原理都一样：读mcp配置后，帮你在后台起一个进程，�
 ```
 context7 可以帮 AI 直接查阅各种开源库的最新文档，不用你手动复制粘贴。
 
+**Floo（部署和运行应用，远程 MCP）：**
+
+前两个是本地只读工具，接完 Floo 之后就不一样了：它是一个远程 MCP server，不用在本地起进程，配置里写的是 URL 而不是 `command + args`。Floo - build and run production web apps with your agent: hosting, Postgres, auth, scheduled jobs and storage, managed through MCP. 它一共提供 40 个工具，你的 coding agent 写完代码之后，可以直接通过它把应用部署上线，并管理数据库、登录、定时任务和文件存储。
+
+先去 Floo 官网注册并拿到你的 API key（环境变量名 `FLOO_KEY`），再把下面这段配置加到你的 MCP 配置里（也可以用 OAuth 登录授权，不填 key）：
+
+```json
+{
+  "mcpServers": {
+    "floo": {
+      "url": "https://api.getfloo.com/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_FLOO_KEY>"
+      }
+    }
+  }
+}
+```
+
+注意把 `<YOUR_FLOO_KEY>` 换成你自己的 key，不要把真实 key 提交到 Git 仓库里。不支持 `headers` 写法的客户端，可以改用它文档里的 OAuth 流程登录授权，效果一样。详细说明见 Floo 的 MCP 文档：https://getfloo.com/docs/guides/mcp
+
+> **提醒：** Floo 和上面两个只读工具不同，它的工具是会改东西的（创建应用、部署、改数据），已经超出 1.1 说的"没什么改动风险"的范围。所以建议先按本节的方法接好、验证连通，再让 agent 先做一次只读的查询（比如列出你账号下的应用）确认没问题，之后真的让它部署时，每一步写操作前先确认一遍。
+
 **验证标准：**
 可以直接让你的coding agent检查mcp启用状态，或者用命令来看，mcp list或者/mcp之类的指令，可以根据你自己用的coding agent的文档来查一下怎么看mcp的启动状态，ccswitch也是一个不错的mcp管理工具。
 
@@ -95,6 +118,7 @@ context7 可以帮 AI 直接查阅各种开源库的最新文档，不用你手�
 
 - mcp list 之后工具名能看到，你可以手动指定去调用它。
 - 就算读取失败了，也能在终端日志里看到具体报错，对得上路径和参数。
+- 接了 Floo 的话，先让 agent 列一下你账号下的应用（只读查询）：能正常返回，说明远程连接和 key 都没问题。
 
 
 **延伸阅读：**
