@@ -7,7 +7,22 @@
 
 > VibeCoding 系列教程：从环境搭建到多智能体协作，覆盖 macOS / Windows 工具链配置、MCP、Skills、Agent 分工治理等核心实战内容。
 
-| **感谢VBL-API中转的赞助，后续我会继续产出更多有意义的教学！https://api.vibelearning.top** |
+<div align="center">
+
+<a href="https://api.vibelearning.top">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/vbl-logo-dark.svg">
+    <img src="assets/vbl-logo.svg" alt="VBL-API" width="96">
+  </picture>
+</a>
+
+**SPONSOR · 赞助商**
+
+感谢 **VBL-API 中转** 的赞助支持，后续我会继续产出更多有意义的教学！
+
+[![VBL-API](https://img.shields.io/badge/VBL--API-%E8%AE%BF%E9%97%AE%E4%B8%AD%E8%BD%AC%E7%AB%99-111111?style=flat-square&logoColor=white)](https://api.vibelearning.top)
+
+</div>
 
 ---
 
